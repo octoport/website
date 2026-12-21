@@ -4,80 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>octoport</title>
+<meta name="color-scheme" content="light">
 <link rel="icon" href="octopus.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; }
-  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #000; padding: 24px; box-sizing: border-box; }
-  .logo { width: min(40vmin, 320px); height: auto; }
-  p { margin: 0; font-size: 15px; }
-  a { color: inherit; }
-  .install { width: min(100%, 560px); }
-  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-  .tabs button { display: flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; background: none;
-    border: 1px solid #ddd; border-radius: 6px; padding: 6px 12px; cursor: pointer; color: #666; }
-  .tabs button[aria-selected="true"] { border-color: #000; color: #000; }
-  .tabs img { width: 16px; height: 16px; opacity: .55; }
-  .tabs button[aria-selected="true"] img { opacity: 1; }
-  .panel[hidden] { display: none; }
-  .label { font-size: 13px; color: #666; margin: 0 0 6px; }
-  .cmd { display: flex; align-items: center; gap: 8px; border: 1px solid #000; border-radius: 6px; padding: 10px 12px; }
-  .cmd code { flex: 1; font: 13px ui-monospace, Menlo, monospace; overflow-x: auto; white-space: nowrap; }
-  .cmd button { font: inherit; font-size: 12px; background: #000; color: #fff; border: 0; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
-  details { margin-top: 10px; font-size: 13px; color: #666; }
-  details .cmd { margin-top: 8px; color: #000; }
-  summary { cursor: pointer; }
-  button:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-  .credit { font-size: 12px; color: #999; }
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#fff;color:#000}
+body{font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+header{display:flex;align-items:center;justify-content:flex-end;padding:20px max(4vw,16px)}
+header nav{display:flex;gap:28px;font-size:15px;color:#525252}
+header nav a:hover{color:#000}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px 80px}
+.mascot{width:min(40vw,150px);margin-bottom:40px}
+h1{font-size:clamp(28px,4.4vw,36px);line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:0 0 32px;max-width:15em}
+.dl{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;border-radius:999px;padding:0 24px;height:48px;font-size:16px;font-weight:500}
+.dl:hover{background:#262626}
+.dl svg{width:16px;height:16px;transition:transform .2s}
+.dl[aria-expanded=true] svg{transform:rotate(180deg)}
+.avail{font-size:13px;color:#737373;margin:14px 0 0}
+.install{width:min(100%,560px);margin-top:36px}
+.os{display:flex;justify-content:center;gap:24px;font-size:14px;margin-bottom:10px}
+.os button{color:#a3a3a3;min-height:32px}
+.os button:hover{color:#525252}
+.os button[aria-selected=true]{color:#000;text-decoration:underline;text-underline-offset:6px}
+.cmd{display:flex;justify-content:safe center;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-size:15px;color:#262626;padding:4px 0;cursor:copy}
+.cmd::-webkit-scrollbar{display:none}
+.copy{font-size:13px;color:#a3a3a3;min-height:32px;margin-top:4px}
+.copy:hover{color:#000}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;padding:24px 16px 32px;font-size:13px;color:#a3a3a3}
+footer a:hover{color:#000}
+button:focus-visible,a:focus-visible{outline:2px solid #000;outline-offset:3px}
 </style>
 </head>
 <body>
-<img class="logo" src="octopus.png" alt="octoport">
+<header>
+  <nav>
+    <a href="https://github.com/octoport/octoport">GitHub</a>
+    <a href="https://github.com/octoport/octoport/releases">Releases</a>
+  </nav>
+</header>
 
-<div class="install">
-  <div class="tabs" role="tablist">
-    <button role="tab" id="tab-mac" aria-selected="true" aria-controls="mac">
-      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/apple.svg" alt="">macOS</button>
-    <button role="tab" id="tab-linux" aria-selected="false" aria-controls="linux">
-      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linux.svg" alt="">Linux</button>
+<main>
+  <img class="mascot" src="octopus.png" alt="octoport">
+  <h1>Let any AI model use the hardware plugged into your computer.</h1>
+  <button class="dl" id="dl" aria-expanded="false" aria-controls="install">Install
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+  </button>
+  <p class="avail">Available for macOS and Linux. Works on Raspberry Pi too.</p>
+
+  <div class="install" id="install" hidden>
+    <div class="os" role="tablist">
+      <button role="tab" id="tab-mac" aria-selected="true">macOS</button>
+      <button role="tab" id="tab-linux" aria-selected="false">Linux</button>
+      <button id="alt">other ways</button>
+    </div>
+    <div class="cmd" id="cmd"></div>
+    <button class="copy" id="copy">copy</button>
   </div>
+</main>
 
-  <div class="panel" id="mac" role="tabpanel">
-    <p class="label">recommended</p>
-    <div class="cmd"><code>brew install octoport/tap/octoport</code><button>copy</button></div>
-    <details>
-      <summary>other ways</summary>
-      <div class="cmd"><code>curl --proto '=https' --tlsv1.2 -LsSf https://github.com/octoport/octoport/releases/latest/download/octoport-installer.sh | sh</code><button>copy</button></div>
-    </details>
-  </div>
-
-  <div class="panel" id="linux" role="tabpanel" hidden>
-    <p class="label">works on raspberry pi too</p>
-    <div class="cmd"><code>curl --proto '=https' --tlsv1.2 -LsSf https://github.com/octoport/octoport/releases/latest/download/octoport-installer.sh | sh</code><button>copy</button></div>
-  </div>
-</div>
-
-<p>made by <a href="https://navthings.tech">nav</a> and <a href="https://squandit.github.io">quinn</a> · <a href="https://github.com/octoport/octoport">github</a></p>
-<p class="credit">os icons from <a href="https://simpleicons.org">simple icons</a></p>
+<footer>
+  <span>made by <a href="https://navthings.tech">nav</a> and <a href="https://squandit.github.io">quinn</a></span>
+</footer>
 
 <script>
-  const show = os => {
-    for (const id of ["mac", "linux"]) {
-      document.getElementById(id).hidden = id !== os;
-      document.getElementById("tab-" + id).setAttribute("aria-selected", id === os);
-    }
-  };
-  document.getElementById("tab-mac").onclick = () => show("mac");
-  document.getElementById("tab-linux").onclick = () => show("linux");
-  show(/Mac/i.test(navigator.platform || navigator.userAgent) ? "mac" : "linux");
+{
+  const brew = "brew install octoport/tap/octoport";
+  const curl = "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/octoport/octoport/releases/latest/download/octoport-installer.sh | sh";
+  const $ = id => document.getElementById(id);
+  let os = /Mac/i.test(navigator.platform || navigator.userAgent) ? "mac" : "linux", other = false;
 
-  for (const button of document.querySelectorAll(".cmd button")) {
-    button.onclick = async () => {
-      await navigator.clipboard.writeText(button.previousElementSibling.textContent);
-      button.textContent = "copied";
-      setTimeout(() => (button.textContent = "copy"), 1500);
-    };
-  }
+  const draw = () => {
+    $("tab-mac").setAttribute("aria-selected", os === "mac");
+    $("tab-linux").setAttribute("aria-selected", os === "linux");
+    $("alt").hidden = os !== "mac";
+    $("alt").textContent = other ? "use brew" : "other ways";
+    $("cmd").textContent = os === "mac" && !other ? brew : curl;
+    $("cmd").scrollLeft = 0;
+  };
+
+  $("dl").onclick = () => {
+    const open = $("install").hidden;
+    $("install").hidden = !open;
+    $("dl").setAttribute("aria-expanded", open);
+  };
+  $("tab-mac").onclick = () => { os = "mac"; draw(); };
+  $("tab-linux").onclick = () => { os = "linux"; other = false; draw(); };
+  $("alt").onclick = () => { other = !other; draw(); };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText($("cmd").textContent);
+      $("copy").textContent = "copied";
+    } catch {
+      getSelection().selectAllChildren($("cmd"));
+      $("copy").textContent = "selected";
+    }
+    clearTimeout(copy.t);
+    copy.t = setTimeout(() => ($("copy").textContent = "copy"), 1500);
+  };
+  $("copy").onclick = copy;
+  $("cmd").onclick = () => getSelection().isCollapsed && copy();
+
+  draw();
+}
 </script>
 </body>
 </html>
